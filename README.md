@@ -1,20 +1,25 @@
 # Bachelor Thesis: Integrating Unstructured Customer Reviews into BI Dashboards Using NLP
 
-Bachelor's thesis project, Hochschule Furtwangen University (HFU)
-Author: Chinelo Lydia Nweke | Matr. 277528 | IBS
-Supervisor: Prof. Simon Albrecht | Co-supervisor: Dr. Noriega-Williams Leonardo
+- **Author:** Chinelo Lydia Nweke
+- **Matriculation Number:** 277528
+- **Program:** IBS
+- **Supervisor:** Prof. Simon Albrecht
+- **Co-supervisor:** Dr. Noriega-Williams Leonardo
 
 ## Research Questions
-RQ1: Which NLP techniques are suitable for extracting sentiment and thematic
-patterns from short customer reviews?
-RQ2: How can the extracted NLP results be modeled and visualized within a BI
-dashboard to support marketing and product-related decision-making?
-RQ3: To what extent does the integration of textual customer sentiment enhance
-the interpretability of traditional business KPIs?
+- **RQ1:** _[Placeholder]_ How can customer review text be preprocessed for robust NLP analysis in this project context?
+- **RQ2:** _[Placeholder]_ Which sentiment analysis approach best captures polarity and intensity in hair-care product reviews?
+- **RQ3:** _[Placeholder]_ How can NLP-derived insights be integrated into BI dashboards to support decision-making?
 
 ## Dataset
-Amazon Reviews 2023 (McAuley Lab, UCSD) — All_Beauty category, filtered to
-hair-care products.
+Amazon Reviews 2023 (McAuley Lab, UCSD) — All_Beauty category, filtered to hair-care products.
+
+## Project Structure
+- `data/`: Storage for dataset assets (`raw/`, `processed/`, and `sample/` placeholders only; no datasets committed).
+- `notebooks/`: Jupyter notebooks for exploration, prototyping, and analysis.
+- `src/`: Core Python modules for data download, preprocessing, sentiment analysis, and topic modeling.
+- `dashboard/`: Placeholder for BI/dashboard artifacts and integration files.
+- `docs/`: Thesis support documents such as the exposé.
 
 ## Status
- In progress — Sept 1 to Dec 31, 2026
+Project timeline: September 1 to December 31, 2026.
