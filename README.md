@@ -1,3 +1,11 @@
+# Bachelor Thesis: Customer Review Sentiment Dashboard
+
+*Turning unstructured reviews into business insight — one review at a time.*
+
+---
+
+![Status](https://img.shields.io/badge/Status-%20-lightgrey?style=flat-square) ![IN%20PROGRESS](https://img.shields.io/badge/IN%20PROGRESS-%20-F2A900?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white) ![Power%20BI](https://img.shields.io/badge/Power%20BI-B58900?style=flat-square) ![NLP](https://img.shields.io/badge/NLP-%20-lightgrey?style=flat-square) ![Bachelor%20Thesis](https://img.shields.io/badge/Bachelor%20Thesis-%20-7E57C2?style=flat-square) ![Last%20Updated](https://img.shields.io/badge/Last%20Updated-%20-lightgrey?style=flat-square) ![August%202026](https://img.shields.io/badge/August%202026-%20-7E57C2?style=flat-square)
+
 # Bachelor Thesis: Integrating Unstructured Customer Reviews into BI Dashboards Using NLP
 
 - **Author:** Chinelo Lydia Nweke
