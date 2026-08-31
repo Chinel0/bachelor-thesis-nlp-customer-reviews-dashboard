@@ -31,3 +31,6 @@ Amazon Reviews 2023 (McAuley Lab, UCSD) — All_Beauty category, filtered to hai
 
 ## Status
 Project timeline: September 1 to December 31, 2026.
+
+## Literature Management
+Sources are managed in Zotero and synced to docs/literature/references.bib. Individual source notes live in docs/literature/notes/, using the template in template.md. See lit-review-map.md for the synthesized literature review structure.
