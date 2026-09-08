@@ -24,8 +24,8 @@ Amazon Reviews 2023 (McAuley Lab, UCSD) — All_Beauty category, filtered to hai
 
 ## Project Structure
 - `data/`: Storage for dataset assets (`raw/`, `processed/`, and `sample/` placeholders only; no datasets committed).
-- `notebooks/`: Jupyter notebooks for exploration, prototyping, and analysis.
-- `src/`: Core Python modules for data download, preprocessing, sentiment analysis, and topic modeling.
+- `notebooks/`: Jupyter notebooks for exploration, prototyping, and analysis — `Customer_Review.ipynb` is the main analysis notebook and contains the full pipeline (filtering, EDA, preprocessing, sentiment analysis, topic modeling).
+- `src/`: Stub modules only (data download, preprocessing, sentiment analysis, topic modeling) — not actively used; the pipeline is implemented directly in the notebook instead.
 - `dashboard/`: Placeholder for BI/dashboard artifacts and integration files.
 - `docs/`: Thesis support documents such as the exposé.
 
