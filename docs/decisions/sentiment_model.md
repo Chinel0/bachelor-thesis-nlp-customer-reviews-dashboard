@@ -64,18 +64,28 @@ implementation:
    recommend") sits near the end, truncating could flip the apparent
    sentiment.
 
-   **Open item — two steps, in order:**
-   1. First count how many reviews actually exceed 512 subword tokens
-      once tokenized by each model's tokenizer — the true scale of the
-      problem isn't known yet (raw word count isn't the same as subword
-      token count, so this needs to be measured, not estimated from
-      word counts alone).
-   2. Based on that count, decide between default truncation
-      (keep-first-512, the standard tokenizer behavior) and a
-      keep-head-and-tail strategy (e.g., first N + last N subword
-      tokens) that preserves end-of-review reversals like the example
-      above. Not needed today, but before the models are run on
-      anything beyond the sample test.
+   **Mechanism found during the Oct 7 sample test:** `truncation=True`
+   alone is not sufficient for `cardiffnlp`'s tokenizer — its
+   `model_max_length` isn't set correctly, so without an explicit
+   `max_length`, truncation silently did nothing and the pipeline
+   crashed (`RuntimeError: index 514 is out of bounds...`) on a long
+   review instead of truncating it. Fixed by passing `max_length=512`
+   explicitly alongside `truncation=True`. This is now confirmed
+   working (see `Customer_Review.ipynb`, Week 3 section) — the
+   *mechanism* for truncation is resolved.
+
+   **Open item — one step remaining:**
+   Count how many reviews in the *full* 204,013-review dataset actually
+   exceed 512 subword tokens once tokenized — the true scale of the
+   problem isn't known yet (raw word count isn't the same as subword
+   token count, and the Oct 7 sample was only 22 reviews, 2 of which
+   were deliberately chosen as the longest in the dataset — not a
+   representative rate). Based on that full-dataset count, decide
+   between default truncation (keep-first-512, now confirmed working)
+   and a keep-head-and-tail strategy (e.g., first N + last N subword
+   tokens) that preserves end-of-review reversals like the example
+   above. Not needed for further sample testing, but before the model
+   is run on the full dataset.
 2. **Label formats differ between the two models**, and will need
    normalizing before comparison:
    - `cardiffnlp` outputs `negative` / `neutral` / `positive` with a

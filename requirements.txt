@@ -1,8 +1,10 @@
 pandas
 numpy
 nltk
-spacy
+spacy==3.8.16
 gensim
 scikit-learn
 jupyter
 matplotlib
+transformers==5.19.0
+torch==2.14.1
