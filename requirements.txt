@@ -8,3 +8,4 @@ jupyter
 matplotlib
 transformers==5.19.0
 torch==2.14.1
+langdetect
