@@ -1,11 +1,10 @@
 # Decision: Fake Review Detection Method and Contamination Value
 
-**Date:** 2026-11-03
-**Status:** Model fit and flags computed. Manual labeling of the
-200-review export (`data/processed/fake_review_manual_check.csv`) is
-still pending — it must be done by the thesis author, not the
-assistant, per the original task scope. Precision against the model's
-flag cannot be computed until that labeling exists.
+**Date:** 2026-11-03 (manual labeling completed 2026-11-05)
+**Status:** Complete. Model fit, flags computed, and manual labeling
+of the 200-review export done by the thesis author. Precision against
+the model's flag: see "Manual Review" below and
+`docs/results/step3_fake_reviews.md` section 3e.
 
 ## Decision
 
@@ -102,8 +101,14 @@ nudging the averages.
 100 random reviews from the rest — exported **blind** (no score or
 flag visible) to `data/processed/fake_review_manual_check.csv`, with
 the model's flag and score kept separately in
-`fake_review_manual_check_reference.csv` for computing precision once
-labeling is done. Same anti-anchoring design as the Step 1a
-ground-truth sample, and the same idempotent guard (never
-regenerates once the file exists, so in-progress labels are never at
-risk).
+`fake_review_manual_check_reference.csv` for computing precision.
+Same anti-anchoring design as the Step 1a ground-truth sample, and the
+same idempotent guard (never regenerates once the file exists, so
+in-progress labels are never at risk).
+
+**Result (labeled 2026-11-05)**: model-flagged reviews were judged
+fake 21% of the time vs. 10% for random reviews — a ~2x difference,
+but not conclusively significant at this sample size (p≈0.05-0.09
+depending on how "unsure" is treated). See
+`docs/results/step3_fake_reviews.md` section 3e for the full
+breakdown and honest interpretation.

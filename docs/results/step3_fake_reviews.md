@@ -67,15 +67,37 @@ carries higher helpful-vote counts than the dataset average. State
 this as the actual finding rather than overselling a KPI swing that
 isn't there.
 
-## 3e. Manual Review — Pending
+## 3e. Manual Review — Complete (labeled 2026-11-05)
 
-200 reviews (100 most anomalous + 100 random control) exported blind
-to `data/processed/fake_review_manual_check.csv` for manual labeling
-(`is_fake` column, currently empty for all 200 rows). This step must
-be done by the thesis author — not the assistant — per the original
-task scope. The model's flag and score are kept separately in
-`data/processed/fake_review_manual_check_reference.csv` so precision
-can be computed once labeling is complete. **Not yet done.**
+200 reviews (100 most anomalous + 100 random control) labeled by the
+thesis author, blind to group: 137 no, 32 unsure, 31 yes.
+
+| Group | n | no | unsure | yes |
+|---|---|---|---|---|
+| Model-flagged | 100 | 67% | 12% | **21%** |
+| Random control | 100 | 70% | 20% | **10%** |
+
+Model-flagged reviews were judged fake about **2x more often** than
+random reviews (21% vs. 10%). Significance tests on this 100-vs-100
+sample: chi2=3.818, p=0.0507 (unsure counted as not-fake); chi2=2.881,
+p=0.0897 (unsure excluded). Both sit right at the conventional 0.05
+threshold rather than clearing it convincingly.
+
+**Honest framing for Chapter 4**: this is suggestive, directionally
+positive evidence that the detector isn't flagging random noise, but
+it is not a conclusively significant result at this sample size (100
+per group). State it as exactly that. Detecting fake reviews from
+behavioral/linguistic features alone, without strong ground truth, is
+a recognized hard problem in the literature — this result is
+consistent with that, not a shortcoming unique to this pipeline.
+
+**RQ4 answer, combining 3d and 3e**: unsupervised anomaly detection
+(Isolation Forest) identifies a small (1%), behaviorally distinct set
+of reviews with a directionally higher — though not conclusively
+significant — rate of actual fakeness by manual judgment. Excluding
+these reviews shifts review *composition* (verification rate,
+helpful-vote patterns) more than it shifts headline sentiment/rating
+KPIs, which barely move.
 
 ## Caught during this step
 
