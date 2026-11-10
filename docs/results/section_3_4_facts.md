@@ -283,7 +283,7 @@ Coherence (c_v), 20,000-review sample, k = 5 to 20. Source: `data/processed/topi
 - Final fit: 203,454 of 204,013 documents (99.73%), 10,092 TF-IDF terms, seed 42, 17.7 seconds. [`docs/results/step2_topics.md` 2a; cell 78]
 - Seeds: sweep sample seed 42 [doc], NMF seed 42 [cell 78]. LDA seed: NOT FOUND.
 - **The sweep code is not in the repo** (`src/topic_modeling.py` is an empty stub; the notebook has no coherence code). Only the CSV and `figures/topic_coherence_sweep.png` exist. The `gensim` CoherenceModel settings: NOT FOUND.
-- **Stability across seeds: NOT FOUND.** Only seed 42 was run for the sweep and the final fit. No multi-seed comparison exists.
+- **Stability across seeds: tested on 2026-11-10, see section 8.** Before that date only seed 42 had been run.
 - Stability across corpus size: topic order is not stable between the 20,000 sample fit and the full fit (topics 4, 5, 6, 9 shifted). [`docs/results/step2_topics.md` 2a]
 - Topics 2, 3 and 7 overlap (quality, price, value language). [`docs/decisions/topic_model.md`]
 - BERTopic: not run to completion. Not part of the results.
@@ -302,7 +302,7 @@ Isolation Forest, seed 42, 200 estimators, 9 standardized features, full 204,013
 
 - Final value 0.01, flags 2,041 (1.00%). [same doc, 3c; `fake_review_flags.csv` recomputed today: 2,041 flagged, 201,972 not]
 - Baselines used for the enrichment: 8.1% unverified, 0.057% near-duplicate (Jaccard 0.8 or higher), 0.518% in a 5+ product-day burst, 0.170% in a 3+ user-day burst. [same doc, 3b]
-- Stability across seeds: NOT FOUND. Only seed 42 was run.
+- Stability across seeds: tested on 2026-11-10, see section 8. The flagged set is only partly stable.
 - The enrichment checks use signals that are also model inputs (near-duplicate, burst and verified-purchase features), so they are not fully independent of the model. Flagging this as a fact, not a conclusion.
 
 ---
@@ -333,3 +333,52 @@ I did not edit that file. These are the places where it differs from the repo:
 - Numbers 76.0%, 65.5%, macro F1 0.643, 48.8% negative recall, 1.01% and 4.68%: all confirmed.
 - Not in the draft but verified: re-weighted accuracy (2.5). The draft's 76.0% for star rating is the unweighted figure.
 - `docs/decisions/sentiment_model.md` still says "Status: Decided ... Implementation not yet started" in its header. It is out of date, since the full run finished 2026-10-08.
+
+---
+
+## 8. SEED STABILITY AND LDA RE-RUN (added 2026-11-10)
+
+Code: notebook Step 5 robustness cells (see `Customer_Review.ipynb`). Results files: `data/processed/robustness_*.csv`. All values below are copied from those files. These runs are new and are not the original sweep.
+
+### 8.1 NMF, full dataset, k = 10 (203,454 reviews, 10,092 terms, same TF-IDF settings as the final fit)
+
+Each refit is matched to the seed-42 fit by top-10 word overlap (Hungarian matching), then compared review by review.
+
+| Variant | Runs | Same-topic agreement | Adjusted Rand index | Mean topic top-word Jaccard |
+|---|---|---|---|---|
+| Default init, seeds 1 to 4 | 4 | 98.9% to 99.0% | 0.975 to 0.976 | 0.982 |
+| Random init, seeds 42, 1, 2, 3, 4 | 5 | 71.1% to 83.3% | 0.433 to 0.616 | 0.785 to 1.000 |
+| 80% subsamples, 4 draws | 4 | 63.0% to 99.0% | 0.615 to 0.977 | 0.563 to 0.945 |
+
+One subsample (seed 2) recovered the topics only partly (mean top-word Jaccard 0.563, minimum 0.111). Source: `robustness_nmf_stability.csv`.
+
+### 8.2 LDA vs NMF at k = 10, 20,000-review sample (seed 42 sample), five seeds
+
+| Model | Coherence c_v (min / mean / max) | Topics with a Spanish stopword (per run) | Generic sentiment words in top-10 lists (per run) |
+|---|---|---|---|
+| LDA (gensim, 5 passes, 50 iterations) | 0.575 / 0.600 / 0.631 | 0 in 4 runs, 1 in one run (seed 3) | 12 to 19 of 100 |
+| NMF (default init and random init, 6 runs) | 0.558 / 0.563 / 0.571 | 0 in all runs | 14 of 100 in all runs |
+
+- LDA was higher than NMF at k = 10 for every seed. LDA spread across seeds is 0.056, NMF spread is 0.014.
+- Absolute values differ from the original sweep (NMF k = 10 was 0.571 there, 0.558 for the same default-init setting here) because the original code is not in the repo. Compare direction only.
+- The only Spanish word found was "el" in one LDA topic (seed 3).
+- Generic sentiment word list: great, good, love, nice, like, perfect, excellent, amazing, cute, beautiful, pretty, happy, best. Spanish stopword list: 18 common words, defined in the cell.
+- Source: `robustness_lda_vs_nmf_k10.csv` and `robustness_k10_top_words_sample.csv`.
+
+### 8.3 Isolation Forest, contamination 0.01, seeds 42, 1, 2, 3, 4
+
+| Seed | Flagged | Overlap with saved flags (shared / either) | Share of saved flags re-flagged | Spearman, scores vs saved | Top-100 overlap with saved top 100 |
+|---|---|---|---|---|---|
+| 42 | 2,041 | 1.000 | 1.000 | 1.000 | 100 |
+| 1 | 2,041 | 0.709 | 0.829 | 0.981 | 69 |
+| 2 | 2,041 | 0.663 | 0.797 | 0.980 | 70 |
+| 3 | 2,041 | 0.748 | 0.856 | 0.978 | 57 |
+| 4 | 2,041 | 0.733 | 0.846 | 0.984 | 67 |
+
+Seed 42 reproduces the saved `fake_review_flags.csv` exactly. Source: `robustness_iforest_stability.csv`.
+
+### 8.4 Corrections to earlier statements
+
+- The topic IDs in `docs/decisions/topic_model.md` are from the 20,000-sample fit. The full-dataset IDs differ for four topics: Complaints & Regret is 4 (not 9), Ease of Use is 5 (not 6), Shampoo/Conditioner is 6 (not 5), Wig Appearance is 9 (not 4). Source: notebook cell 80. The full-fit top words are in `robustness_nmf_full_top_words.csv` and in the output of cell 78.
+- NMF full fit time: 17.7 s in the documented run, 21.4 s in the 2026-11-09 re-run.
+- The earlier claim that LDA mixed in non-English and generic words more than NMF was not reproduced in section 8.2.
