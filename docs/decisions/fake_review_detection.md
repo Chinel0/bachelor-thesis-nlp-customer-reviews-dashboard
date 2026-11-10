@@ -60,9 +60,9 @@ Baselines (all 204,013 reviews): 8.1% unverified, 0.057% near-duplicate,
 
 | Contamination | Flagged | Near-dup enrichment | Product-burst enrichment | User-burst enrichment | Unverified enrichment |
 |---|---|---|---|---|---|
-| 1% | 2,041 | 49.8× | 14.9× | 58.5× | 7.9× |
-| 3% | 6,121 | 20.8× | 14.6× | 33.2× | 6.6× |
-| 5% | 10,201 | 14.1× | 11.6× | 19.9× | 5.5× |
+| 1% | 2,041 | 49.6× | 14.9× | 58.6× | 7.9× |
+| 3% | 6,121 | 20.8× | 14.6× | 33.3× | 6.6× |
+| 5% | 10,201 | 14.0× | 11.6× | 20.0× | 5.6× |
 
 Enrichment against every single independent signal is highest at 1%
 and drops monotonically as contamination increases. This is the

@@ -32,9 +32,11 @@ user-day burst.
 
 | Contamination | Flagged | Near-dup enrichment | Product-burst enrichment | User-burst enrichment | Unverified enrichment |
 |---|---|---|---|---|---|
-| 1% | 2,041 | 49.8× | 14.9× | 58.5× | 7.9× |
-| 3% | 6,121 | 20.8× | 14.6× | 33.2× | 6.6× |
-| 5% | 10,201 | 14.1× | 11.6× | 19.9× | 5.5× |
+| 1% | 2,041 | 49.6× | 14.9× | 58.6× | 7.9× |
+| 3% | 6,121 | 20.8× | 14.6× | 33.3× | 6.6× |
+| 5% | 10,201 | 14.0× | 11.6× | 20.0× | 5.6× |
+
+*(Corrected 2026-11-10: enrichment values recomputed exactly from the feature file; the first version of this table used rounded baselines and was off by up to 0.2.)*
 
 Enrichment is highest at 1% against every independent signal and
 falls monotonically as contamination increases. **Contamination =

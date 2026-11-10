@@ -294,9 +294,9 @@ Isolation Forest, seed 42, 200 estimators, 9 standardized features, full 204,013
 
 | Contamination | Reviews flagged | Near-duplicate enrichment | Product-burst enrichment | User-burst enrichment | Unverified enrichment |
 |---|---|---|---|---|---|
-| 0.01 | 2,041 | 49.8x | 14.9x | 58.5x | 7.9x |
-| 0.03 | 6,121 | 20.8x | 14.6x | 33.2x | 6.6x |
-| 0.05 | 10,201 | 14.1x | 11.6x | 19.9x | 5.5x |
+| 0.01 | 2,041 | 49.6x | 14.9x | 58.6x | 7.9x |
+| 0.03 | 6,121 | 20.8x | 14.6x | 33.3x | 6.6x |
+| 0.05 | 10,201 | 14.0x | 11.6x | 20.0x | 5.6x |
 
 [`docs/results/step3_fake_reviews.md` 3b]
 
@@ -382,3 +382,6 @@ Seed 42 reproduces the saved `fake_review_flags.csv` exactly. Source: `robustnes
 - The topic IDs in `docs/decisions/topic_model.md` are from the 20,000-sample fit. The full-dataset IDs differ for four topics: Complaints & Regret is 4 (not 9), Ease of Use is 5 (not 6), Shampoo/Conditioner is 6 (not 5), Wig Appearance is 9 (not 4). Source: notebook cell 80. The full-fit top words are in `robustness_nmf_full_top_words.csv` and in the output of cell 78.
 - NMF full fit time: 17.7 s in the documented run, 21.4 s in the 2026-11-09 re-run.
 - The earlier claim that LDA mixed in non-English and generic words more than NMF was not reproduced in section 8.2.
+- Contamination enrichment values (section 5.2 table) were slightly off because they were computed with rounded baselines. Exact values, recomputed 2026-11-10 from `fake_review_features.csv`: 1%: 49.6x, 14.9x, 58.6x, 7.9x; 3%: 20.8x, 14.6x, 33.3x, 6.6x; 5%: 14.0x, 11.6x, 20.0x, 5.6x (near-duplicate, product burst, user burst, unverified). Flagged counts (2,041, 6,121, 10,201) are unchanged. `docs/results/step3_fake_reviews.md` is corrected.
+- Manual fake-review check, recomputed 2026-11-10 from `fake review.csv`: flagged group 67 genuine, 12 unsure, 21 fake; random group 70, 20, 10. Chi-square with continuity correction p = 0.0507 (unsure counted as not fake), p = 0.0897 (unsure excluded). Without continuity correction p = 0.0316. Fisher exact p = 0.0494. Of the 100 random reviews, 5 were also model-flagged; 9 of the 95 unflagged random reviews were judged fake.
+- Flagged vs other reviews (means, recomputed): verified 36.1% vs 92.5%; reviews by the same author 12.6 vs 1.2; review length 125.1 vs 30.9 words; helpful votes 9.29 vs 0.855. Unverified share among flagged 63.9%.
