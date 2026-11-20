@@ -22,7 +22,7 @@ Steps that are actually random, and their seed:
 | LDA in the coherence sweep | NOT FOUND | no LDA code or seed in the repo |
 | `langdetect` full-dataset pass | 42 (`DetectorFactory.seed = 42`) | notebook cell 87 |
 | Isolation Forest (200 estimators), sensitivity runs and final fit | 42 | notebook cells 107 and 109 (`IFOREST_SEED = 42`) |
-| Fake-review manual-check sample (100 flagged, 100 random control, shuffle) | 42 | notebook cell 111 (`CHECK_SEED = 42`) |
+| Suspicious-review manual-check sample (100 flagged, 100 random control, shuffle) | 42 | notebook cell 111 (`CHECK_SEED = 42`) |
 | BERTopic | none | not run to completion, see 5.1 |
 
 Steps that do NOT need a seed:
@@ -201,12 +201,12 @@ Accuracy note on item 3: the existing 3.4 draft says the truncation "silently fa
 
 Other things fixed or caught that you may want to mention:
 - **NMF topic order shifted between the 20,000 sample fit and the full fit.** Topics 4, 5, 6 and 9 had moved. Caught by comparing top words against the name list, mapping corrected before any downstream number. [`docs/results/step2_topics.md` 2a, cell 78 area]
-- **Contamination 0.03 replaced by 0.01** after the sensitivity table existed, and the model was refit before anything was written up. [`docs/results/step3_fake_reviews.md`, "Caught during this step"]
+- **Contamination 0.03 replaced by 0.01** after the sensitivity table existed, and the model was refit before anything was written up. [`docs/results/step3_suspicious_reviews.md`, "Caught during this step"]
 - **Stale-variable preview bug** in the Step 3 manual-check export cell: `"blind" in dir()` picked up an old variable from Step 1a, so the notebook briefly displayed old Step 1 data under the Step 3 header. The saved CSV was correct. Fixed with a dedicated `preview_df`. Cell 111, commit `a74addc`.
 - **`langdetect` false positives:** raw non-English share 13,427 (6.58%), but spot checks showed only Spanish is real (2,797, 1.37%). [`docs/results/step2_topics.md` 2d]
 - **Excel re-saving the labeling CSV** as semicolon-delimited cp1252. Fixed with a fallback loader. `ground_truth_sample.csv` does fail a plain UTF-8 read on this machine. [cells 62 and 67; confirmed today]
 - **559 reviews (0.27%) with an empty token list** are excluded from the topic model. [`docs/results/step2_topics.md` 2a]
-- **79 reviews (null text)** have no sentiment prediction. [cell 55; `step3_fake_reviews.md` 3a]
+- **79 reviews (null text)** have no sentiment prediction. [cell 55; `step3_suspicious_reviews.md` 3a]
 
 ---
 
@@ -261,7 +261,7 @@ Non-English reviews were checked (full dataset, `langdetect`, seed 42, 20.1 minu
 
 ---
 
-## 5. TOPIC MODELING AND FAKE REVIEW RELIABILITY
+## 5. TOPIC MODELING AND SUSPICIOUS REVIEW RELIABILITY
 
 ### 5.1 Topic modeling
 
@@ -288,7 +288,7 @@ Coherence (c_v), 20,000-review sample, k = 5 to 20. Source: `data/processed/topi
 - Topics 2, 3 and 7 overlap (quality, price, value language). [`docs/decisions/topic_model.md`]
 - BERTopic: not run to completion. Not part of the results.
 
-### 5.2 Fake review detection
+### 5.2 Suspicious review detection
 
 Isolation Forest, seed 42, 200 estimators, 9 standardized features, full 204,013 reviews. [cells 107, 109]
 
@@ -298,9 +298,9 @@ Isolation Forest, seed 42, 200 estimators, 9 standardized features, full 204,013
 | 0.03 | 6,121 | 20.8x | 14.6x | 33.3x | 6.6x |
 | 0.05 | 10,201 | 14.0x | 11.6x | 20.0x | 5.6x |
 
-[`docs/results/step3_fake_reviews.md` 3b]
+[`docs/results/step3_suspicious_reviews.md` 3b]
 
-- Final value 0.01, flags 2,041 (1.00%). [same doc, 3c; `fake_review_flags.csv` recomputed today: 2,041 flagged, 201,972 not]
+- Final value 0.01, flags 2,041 (1.00%). [same doc, 3c; `suspicious_review_flags.csv` recomputed today: 2,041 flagged, 201,972 not]
 - Baselines used for the enrichment: 8.1% unverified, 0.057% near-duplicate (Jaccard 0.8 or higher), 0.518% in a 5+ product-day burst, 0.170% in a 3+ user-day burst. [same doc, 3b]
 - Stability across seeds: tested on 2026-11-10, see section 8. The flagged set is only partly stable.
 - The enrichment checks use signals that are also model inputs (near-duplicate, burst and verified-purchase features), so they are not fully independent of the model. Flagging this as a fact, not a conclusion.
@@ -315,9 +315,9 @@ Keep these out of 3.4 (they are findings, not method):
 - The star-rating-by-sentiment cross-tab (1-star 57.6% negative, 5-star 87.4% positive). [cell 57]
 - The accuracy and macro F1 comparison of RoBERTa, nlptown and star rating (section 2.3 to 2.5 here) is the RQ1 result. It belongs in 4.1. 3.4 can only mention the 200-review sample design (section 2.1, 2.2, 2.6). The existing 3.4 draft currently quotes 76.0%, 65.5%, 0.643 and 48.8%.
 - Topic sizes and topic by sentiment table (Complaints & Regret 20.8% of reviews, 32.0% negative). [`step2_topics.md` 2b, 2c]
-- KPI comparison, all reviews vs excluding flagged (mean rating 3.892 vs 3.894, helpful votes 0.940 vs 0.855). [`step3_fake_reviews.md` 3d]
-- Manual fake-review check: flagged 21 yes of 100 vs control 10 yes of 100; chi2 = 3.818, p = 0.0507. [3e]
-- Contamination enrichment table (5.2) and the feature counts in `step3_fake_reviews.md` 3a. These are method-adjacent. Keep the choice of 0.01 in 3.4 at most, and the numbers in Chapter 4.
+- KPI comparison, all reviews vs excluding flagged (mean rating 3.892 vs 3.894, helpful votes 0.940 vs 0.855). [`step3_suspicious_reviews.md` 3d]
+- Round-1 manual check (labeled yes / unsure / no, reported as suspicious / ambiguous / no_sign): 21 suspicious of 100 flagged vs 10 of 100 random control; chi2 = 3.818, p = 0.0507. [3e]
+- Contamination enrichment table (5.2) and the feature counts in `step3_suspicious_reviews.md` 3a. These are method-adjacent. Keep the choice of 0.01 in 3.4 at most, and the numbers in Chapter 4.
 - Language shares (4.2) and year counts (4.3) are scope facts. They fit 3.2 or 3.4 external validity, not Chapter 4.
 
 ---
@@ -375,13 +375,13 @@ One subsample (seed 2) recovered the topics only partly (mean top-word Jaccard 0
 | 3 | 2,041 | 0.748 | 0.856 | 0.978 | 57 |
 | 4 | 2,041 | 0.733 | 0.846 | 0.984 | 67 |
 
-Seed 42 reproduces the saved `fake_review_flags.csv` exactly. Source: `robustness_iforest_stability.csv`.
+Seed 42 reproduces the saved `suspicious_review_flags.csv` exactly. Source: `robustness_iforest_stability.csv`.
 
 ### 8.4 Corrections to earlier statements
 
 - The topic IDs in `docs/decisions/topic_model.md` are from the 20,000-sample fit. The full-dataset IDs differ for four topics: Complaints & Regret is 4 (not 9), Ease of Use is 5 (not 6), Shampoo/Conditioner is 6 (not 5), Wig Appearance is 9 (not 4). Source: notebook cell 80. The full-fit top words are in `robustness_nmf_full_top_words.csv` and in the output of cell 78.
 - NMF full fit time: 17.7 s in the documented run, 21.4 s in the 2026-11-09 re-run.
 - The earlier claim that LDA mixed in non-English and generic words more than NMF was not reproduced in section 8.2.
-- Contamination enrichment values (section 5.2 table) were slightly off because they were computed with rounded baselines. Exact values, recomputed 2026-11-10 from `fake_review_features.csv`: 1%: 49.6x, 14.9x, 58.6x, 7.9x; 3%: 20.8x, 14.6x, 33.3x, 6.6x; 5%: 14.0x, 11.6x, 20.0x, 5.6x (near-duplicate, product burst, user burst, unverified). Flagged counts (2,041, 6,121, 10,201) are unchanged. `docs/results/step3_fake_reviews.md` is corrected.
-- Manual fake-review check, recomputed 2026-11-10 from `fake review.csv`: flagged group 67 genuine, 12 unsure, 21 fake; random group 70, 20, 10. Chi-square with continuity correction p = 0.0507 (unsure counted as not fake), p = 0.0897 (unsure excluded). Without continuity correction p = 0.0316. Fisher exact p = 0.0494. Of the 100 random reviews, 5 were also model-flagged; 9 of the 95 unflagged random reviews were judged fake.
+- Contamination enrichment values (section 5.2 table) were slightly off because they were computed with rounded baselines. Exact values, recomputed 2026-11-10 from `suspicious_review_features.csv`: 1%: 49.6x, 14.9x, 58.6x, 7.9x; 3%: 20.8x, 14.6x, 33.3x, 6.6x; 5%: 14.0x, 11.6x, 20.0x, 5.6x (near-duplicate, product burst, user burst, unverified). Flagged counts (2,041, 6,121, 10,201) are unchanged. `docs/results/step3_suspicious_reviews.md` is corrected.
+- Round-1 manual check, recomputed 2026-11-10 from `fake review.csv` (the author's legacy file name; labels yes / unsure / no mapped to suspicious / ambiguous / no_sign): flagged group 67 no_sign, 12 ambiguous, 21 suspicious; random group 70, 20, 10. Chi-square with continuity correction p = 0.0507 (ambiguous counted as not suspicious), p = 0.0897 (ambiguous excluded). Without continuity correction p = 0.0316. Fisher exact p = 0.0494. Of the 100 random reviews, 5 were also model-flagged; 9 of the 95 unflagged random reviews were judged suspicious.
 - Flagged vs other reviews (means, recomputed): verified 36.1% vs 92.5%; reviews by the same author 12.6 vs 1.2; review length 125.1 vs 30.9 words; helpful votes 9.29 vs 0.855. Unverified share among flagged 63.9%.

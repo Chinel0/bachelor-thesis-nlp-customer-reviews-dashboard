@@ -1,9 +1,9 @@
-# Step 3 Results — Fake Review Detection
+# Step 3 Results — Suspicious Review Detection
 
 All numbers below are copied directly from executed notebook cells in
 `Customer_Review.ipynb` (verified via full `nbconvert --execute`), not
 estimated. Model choice and contamination reasoning are documented in
-`docs/decisions/fake_review_detection.md`.
+`docs/decisions/suspicious_review_detection.md`.
 
 ## 3a. Feature Building (full 204,013-review dataset)
 
@@ -21,7 +21,7 @@ estimated. Model choice and contamination reasoning are documented in
 - Deviation from product average rating: mean ≈0 by construction,
   std 1.22, range -3.88 to +3.50.
 
-Saved to `data/processed/fake_review_features.csv` (204,013 rows ×
+Saved to `data/processed/suspicious_review_features.csv` (204,013 rows ×
 10 columns).
 
 ## 3b. Contamination Sensitivity Analysis
@@ -38,17 +38,19 @@ user-day burst.
 
 *(Corrected 2026-11-10: enrichment values recomputed exactly from the feature file; the first version of this table used rounded baselines and was off by up to 0.2.)*
 
-Enrichment is highest at 1% against every independent signal and
-falls monotonically as contamination increases. **Contamination =
-0.01 was chosen** on this basis — see decision doc for the full
-reasoning, including that an earlier working value of 0.03 was
-replaced once this table existed.
+Enrichment is highest at 1% against every signal and falls as
+contamination increases. These signals are also model inputs and the
+flagged sets are nested, so this holds by construction. **Contamination =
+0.01 was chosen** as a pre-specified review budget; see
+`docs/results/step3_thresholds.md` for the rule and its limits, and the
+decision doc for the history (an earlier working value of 0.03 was
+replaced once this table existed).
 
 ## 3c. Final Model
 
 Isolation Forest, seed=42, 200 estimators, contamination=0.01.
 **Flags 2,041 of 204,013 reviews (1.00%)** as suspicious. Saved to
-`data/processed/fake_review_flags.csv` (row_id, anomaly_score,
+`data/processed/suspicious_review_flags.csv` (row_id, anomaly_score,
 is_suspicious).
 
 ## 3d. KPIs: All Reviews vs. Excluding Flagged
@@ -72,31 +74,33 @@ isn't there.
 ## 3e. Manual Review — Complete (labeled 2026-11-05)
 
 200 reviews (100 most anomalous + 100 random control) labeled by the
-thesis author, blind to group: 137 no, 32 unsure, 31 yes.
+thesis author in round 1, blind to group. Round-1 labels were yes /
+unsure / no ("does this review look fake?"), reported here as suspicious /
+ambiguous / no_sign: 137 no_sign, 32 ambiguous, 31 suspicious.
 
-| Group | n | no | unsure | yes |
+| Group | n | no_sign | ambiguous | suspicious |
 |---|---|---|---|---|
 | Model-flagged | 100 | 67% | 12% | **21%** |
 | Random control | 100 | 70% | 20% | **10%** |
 
-Model-flagged reviews were judged fake about **2x more often** than
-random reviews (21% vs. 10%). Significance tests on this 100-vs-100
-sample: chi2=3.818, p=0.0507 (unsure counted as not-fake); chi2=2.881,
-p=0.0897 (unsure excluded). Both sit right at the conventional 0.05
+The 100 most anomalous reviews were judged suspicious by one rater about
+**2x more often** than random reviews (21% vs. 10%). Significance tests on this 100-vs-100
+sample: chi2=3.818, p=0.0507 (ambiguous counted as not suspicious); chi2=2.881,
+p=0.0897 (ambiguous excluded). Both sit right at the conventional 0.05
 threshold rather than clearing it convincingly.
 
-**Honest framing for Chapter 4**: this is suggestive, directionally
-positive evidence that the detector isn't flagging random noise, but
-it is not a conclusively significant result at this sample size (100
-per group). State it as exactly that. Detecting fake reviews from
-behavioral/linguistic features alone, without strong ground truth, is
-a recognized hard problem in the literature — this result is
-consistent with that, not a shortcoming unique to this pipeline.
+**Framing**: this is the share judged suspicious by one rater. It is
+not the precision of fake-review detection and not confirmed fraud. It
+is suggestive evidence that the flagged reviews differ from random
+reviews, but it is not conclusive at this sample size (100 per group).
+Detecting fake reviews from behavioral/linguistic features alone,
+without strong ground truth, is a recognized hard problem in the
+literature.
 
 **RQ4 answer, combining 3d and 3e**: unsupervised anomaly detection
 (Isolation Forest) identifies a small (1%), behaviorally distinct set
 of reviews with a directionally higher — though not conclusively
-significant — rate of actual fakeness by manual judgment. Excluding
+significant — share judged suspicious by one rater. Excluding
 these reviews shifts review *composition* (verification rate,
 helpful-vote patterns) more than it shifts headline sentiment/rating
 KPIs, which barely move.
@@ -106,8 +110,8 @@ KPIs, which barely move.
 An initial contamination value of 0.03 was used as a working default
 while building the pipeline, before the sensitivity-analysis table
 existed. Once real numbers were available, 0.01 was clearly the
-better-supported choice (highest enrichment against every independent
-signal) and the model was refit before anything was written up as
+better-supported choice (highest enrichment, which holds by construction;
+see step3_thresholds.md) and the model was refit before anything was written up as
 final. A separate, purely cosmetic bug was also caught and fixed: the
 manual-review export cell's preview line used `"blind" in dir()` to
 decide which dataframe to display, which incorrectly picked up a

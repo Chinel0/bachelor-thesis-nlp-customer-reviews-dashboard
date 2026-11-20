@@ -5,7 +5,7 @@ Fill in each week's goal one week at a time, then check off daily progress.
 
 ## REVISED SCHEDULE (from Oct 28, 2026)
 
-Superseded by scope change: Prof. Albrecht added fake review detection as a
+Superseded by scope change: Prof. Albrecht added suspicious review detection as a
 new required component (RQ4), and M5 (complete draft incl. results +
 dashboard) is due around Nov 23-27. The daily-task weeks below (originally
 through Dec 31) are out of date from this point forward — the GitHub project
@@ -23,10 +23,10 @@ replaced by this:
 - **Week of Nov 2 — Step 2: Topic modeling**
   - LDA vs NMF vs BERTopic, coherence-based k selection, topic naming, topic×sentiment join
   - Decision recorded in `docs/decisions/topic_model.md`
-- **Week of Nov 9 — Step 3: Fake review detection (NEW, RQ4)**
+- **Week of Nov 9 — Step 3: Suspicious review detection (NEW, RQ4)**
   - Behavioral + linguistic features, Isolation Forest (unsupervised), near-duplicate detection
   - Manual validation sample, precision check, KPI impact (with/without flagged reviews)
-  - Decision recorded in `docs/decisions/fake_review_detection.md`
+  - Decision recorded in `docs/decisions/suspicious_review_detection.md`
 - **Week of Nov 16 — Steps 4-5: Data model + Power BI dashboard**
   - Star schema export (fact + dimension tables), dashboard page planning
 - **Week of Nov 23 — Chapter 4 + M5 submission**

@@ -81,7 +81,7 @@ Figure: `figures/sentiment_by_topic.png`.
 
 Interim data file: `data/processed/reviews_topics.csv` (row_id,
 topic_id, topic_name — 203,454 rows) — intended for reuse in Step 4/5
-(dashboard star schema) and Step 3 (fake review detection may use
+(dashboard star schema) and Step 3 (suspicious review detection may use
 topic as a feature).
 
 ## 2d. Language Detection, Full Dataset (limitation check)

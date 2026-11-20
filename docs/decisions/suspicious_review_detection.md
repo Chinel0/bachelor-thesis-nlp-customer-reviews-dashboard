@@ -1,10 +1,12 @@
-# Decision: Fake Review Detection Method and Contamination Value
+# Decision: Suspicious Review Detection Method and Contamination Value
 
 **Date:** 2026-11-03 (manual labeling completed 2026-11-05)
+**Terminology:** reviews flagged by the Isolation Forest are called
+"suspicious". The model finds statistical anomalies; it does not confirm fraud.
 **Status:** Complete. Model fit, flags computed, and manual labeling
-of the 200-review export done by the thesis author. Precision against
-the model's flag: see "Manual Review" below and
-`docs/results/step3_fake_reviews.md` section 3e.
+of the 200-review export done by the thesis author. The share judged
+suspicious by one rater: see "Manual Review" below and
+`docs/results/step3_suspicious_reviews.md` section 3e.
 
 ## Decision
 
@@ -47,10 +49,10 @@ behavior within the hair-care subset, not full account history.
 
 ## Contamination Value — Reasoning
 
-No ground truth exists for "is this review fake," so contamination
+No ground truth exists for confirmed fraudulent reviews, so contamination
 cannot be tuned against labeled accuracy at this stage. Instead, each
 candidate contamination level (1%, 3%, 5%) was checked against four
-*independently* derived suspicious patterns already visible in the raw
+suspicious patterns already visible in the raw
 features — near-exact duplicate text (Jaccard ≥ 0.8), a 5+ same-day
 product burst, a 3+ same-day user burst, and being unverified — and
 compared to each pattern's baseline rate across *all* reviews.
@@ -64,18 +66,20 @@ Baselines (all 204,013 reviews): 8.1% unverified, 0.057% near-duplicate,
 | 3% | 6,121 | 20.8× | 14.6× | 33.3× | 6.6× |
 | 5% | 10,201 | 14.0× | 11.6× | 20.0× | 5.6× |
 
-Enrichment against every single independent signal is highest at 1%
-and drops monotonically as contamination increases. This is the
-pattern expected if the anomaly score is tracking real suspicious
-behavior rather than noise, and it is a more defensible basis for the
-choice than picking a round number up front. **Contamination = 0.01
+Enrichment against each of these signals is highest at 1% and drops
+as contamination increases. These signals are also model inputs, and
+the flagged sets are nested (1% inside 3% inside 5%), so enrichment is
+highest at the smallest level by construction. It is a sanity check,
+not a selection criterion and not independent validation. See
+`docs/results/step3_thresholds.md` for the rule and its limits. **Contamination = 0.01
 is used** — flags 2,041 of 204,013 reviews (1.00%).
 
 A first pass through this analysis initially used contamination=0.03
 as a working default before the sensitivity table existed. That value
-was replaced with 0.01 once the actual enrichment numbers showed 1%
-was clearly the better-supported choice — recorded here so the
-reasoning trail is honest about how the decision was actually reached.
+was replaced with 0.01 once the enrichment table existed. The table
+favours the smallest level by construction, so 1% is better described
+as a pre-specified review budget than as an optimum — recorded here so
+the reasoning trail is honest about how the decision was reached.
 
 ## KPI Impact (all reviews vs. excluding the 2,041 flagged reviews)
 
@@ -99,16 +103,17 @@ nudging the averages.
 
 200 reviews — the 100 most anomalous by `decision_function` score plus
 100 random reviews from the rest — exported **blind** (no score or
-flag visible) to `data/processed/fake_review_manual_check.csv`, with
+flag visible) to `data/processed/suspicious_review_manual_check.csv`, with
 the model's flag and score kept separately in
-`fake_review_manual_check_reference.csv` for computing precision.
+`suspicious_review_manual_check_reference.csv`.
 Same anti-anchoring design as the Step 1a ground-truth sample, and the
 same idempotent guard (never regenerates once the file exists, so
 in-progress labels are never at risk).
 
-**Result (labeled 2026-11-05)**: model-flagged reviews were judged
-fake 21% of the time vs. 10% for random reviews — a ~2x difference,
-but not conclusively significant at this sample size (p≈0.05-0.09
-depending on how "unsure" is treated). See
-`docs/results/step3_fake_reviews.md` section 3e for the full
-breakdown and honest interpretation.
+**Result (labeled 2026-11-05, round 1)**: the 100 most anomalous
+reviews were judged suspicious by one rater 21% of the time vs. 10% for
+random reviews — a ~2x difference, but not conclusively significant at
+this sample size (p≈0.05-0.09 depending on how "ambiguous" is treated).
+Round-1 labels were yes / unsure / no ("does this review look fake?"),
+reported as suspicious / ambiguous / no_sign. See
+`docs/results/step3_manual_check.md` for the full analysis.

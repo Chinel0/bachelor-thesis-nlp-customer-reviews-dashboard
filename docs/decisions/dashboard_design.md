@@ -12,7 +12,7 @@ One page per research question, plus an overview and a method page. Each page an
 | 1. Overview | RQ2 | What are the headline KPIs, and how do they change by period, sub-category and flagged status? |
 | 2. Sentiment and Topics | RQ1 / RQ2 | What do customers talk about, and how do they feel about each theme? |
 | 3. Rating vs Text | RQ3 | Does text sentiment add information the star rating hides? |
-| 4. Fake Reviews | RQ4 | Who is flagged, and what changes when flagged reviews are excluded? |
+| 4. Suspicious Reviews | RQ4 | Who is flagged, and what changes when flagged reviews are excluded? |
 | 5. Method and Limits | all | How accurate are the models? What should a reader not over-trust? |
 
 ## Data model
@@ -87,11 +87,11 @@ Denominator choice: `Positive %` and `Negative %` divide by all reviews (204,013
 - Scatter: products (or sub-categories) with Mean Rating on one axis and Net Sentiment on the other. Gap between the two is the RQ3 story.
 - Line: Mean Rating vs Net Sentiment by year.
 
-### 4. Fake Reviews (RQ4)
+### 4. Suspicious Reviews (RQ4)
 - Cards: Flagged Reviews, Flagged %.
 - Table: KPI, all reviews, excluding flagged, change. Rows: Mean Rating, Positive %, Verified %, Mean Helpful.
 - Column: flagged share by year and by sub-category.
-- Annotation text: manual check result (21 of 100 flagged judged fake vs 10 of 100 control; p = 0.0507). Static text, not a measure.
+- Annotation text: manual check result (21 of 100 flagged judged suspicious by one rater vs 10 of 100 random; round 1; see docs/results/step3_manual_check.md). Static text, not a measure.
 
 ### 5. Method and Limits
 - Static table: RoBERTa, nlptown and star rating vs 200 human labels (accuracy, macro F1, re-weighted accuracy) from `docs/results/section_3_4_facts.md`.
@@ -109,4 +109,4 @@ Every number below is already verified in the repo docs. The dashboard must repr
 
 - The dashboard shows RoBERTa sentiment, the independent model, not nlptown (which was only run on 200 reviews).
 - Excluding flagged reviews barely moves the headline KPIs. Show the table as it is. Do not frame the toggle as a large effect.
-- The flag is an unsupervised anomaly score checked against a 200-review manual sample. It is not a confirmed fake label.
+- The flag is an unsupervised anomaly score checked against a 200-review manual sample. It does not confirm that any review is fraudulent.
