@@ -20,7 +20,7 @@ Source: supervisor e-mail on RQ4 and the evaluation of RQ1 to RQ3. This file tra
 - [x] 4. Blind manual-check export: skipped by decision 3 (round-1 labels reused)
 - [x] 5. Analysis of the round-1 manual check -> `docs/results/step3_manual_check.md`
 - [x] 6. KPI impact tables -> `docs/results/step3_kpi_impact.md`
-- [ ] 7. Topic interpretability file for the author to rate -> `docs/results/step2_topic_interpretability.md` and a CSV
+- [x] 7. Topic interpretability file for the author to rate -> `docs/results/step2_topic_interpretability.md` and a CSV
 - [ ] 8. Dashboard scenarios -> `docs/results/dashboard_scenarios.md`
 - [ ] 9. Dashboard plan update, threshold selector, star schema re-export
 - [ ] 10. Model configuration sheet and evaluation procedures -> `docs/results/model_configurations.md`
