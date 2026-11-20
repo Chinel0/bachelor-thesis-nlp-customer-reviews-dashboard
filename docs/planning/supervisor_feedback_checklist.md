@@ -23,5 +23,5 @@ Source: supervisor e-mail on RQ4 and the evaluation of RQ1 to RQ3. This file tra
 - [x] 7. Topic interpretability file for the author to rate -> `docs/results/step2_topic_interpretability.md` and a CSV
 - [x] 8. Dashboard scenarios -> `docs/results/dashboard_scenarios.md`
 - [x] 9. Dashboard plan update, threshold selector, star schema re-export
-- [ ] 10. Model configuration sheet and evaluation procedures -> `docs/results/model_configurations.md`
+- [x] 10. Model configuration sheet and evaluation procedures -> `docs/results/model_configurations.md`
 - [ ] 11. Full notebook verification run and final commit
