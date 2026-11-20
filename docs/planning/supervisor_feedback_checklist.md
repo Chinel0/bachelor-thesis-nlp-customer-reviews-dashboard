@@ -16,7 +16,7 @@ Source: supervisor e-mail on RQ4 and the evaluation of RQ1 to RQ3. This file tra
 
 - [x] 1. Rename terminology (code, columns, files, docs, board cards)
 - [x] 2. Feature check and feature table -> `docs/results/step3_features.md`
-- [ ] 3. Threshold rule and results at 1 / 3 / 5% -> `docs/results/step3_thresholds.md`
+- [x] 3. Threshold rule and results at 1 / 3 / 5% -> `docs/results/step3_thresholds.md`
 - [x] 4. Blind manual-check export: skipped by decision 3 (round-1 labels reused)
 - [ ] 5. Analysis of the round-1 manual check -> `docs/results/step3_manual_check.md`
 - [ ] 6. KPI impact tables -> `docs/results/step3_kpi_impact.md`

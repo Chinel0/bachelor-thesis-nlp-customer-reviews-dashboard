@@ -40,8 +40,9 @@ user-day burst.
 
 Enrichment is highest at 1% against every signal and falls as
 contamination increases. These signals are also model inputs and the
-flagged sets are nested, so this holds by construction. **Contamination =
-0.01 was chosen** as a pre-specified review budget; see
+flagged sets are nested, so enrichment tends to be highest at the smallest
+level. **Contamination =
+0.01 was chosen** as a review budget, not as an optimum; see
 `docs/results/step3_thresholds.md` for the rule and its limits, and the
 decision doc for the history (an earlier working value of 0.03 was
 replaced once this table existed).
@@ -110,8 +111,8 @@ KPIs, which barely move.
 An initial contamination value of 0.03 was used as a working default
 while building the pipeline, before the sensitivity-analysis table
 existed. Once real numbers were available, 0.01 was clearly the
-better-supported choice (highest enrichment, which holds by construction;
-see step3_thresholds.md) and the model was refit before anything was written up as
+better-supported choice (highest enrichment among the three levels tested, which is not an
+optimum; see step3_thresholds.md) and the model was refit before anything was written up as
 final. A separate, purely cosmetic bug was also caught and fixed: the
 manual-review export cell's preview line used `"blind" in dir()` to
 decide which dataframe to display, which incorrectly picked up a

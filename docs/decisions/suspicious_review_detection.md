@@ -68,8 +68,8 @@ Baselines (all 204,013 reviews): 8.1% unverified, 0.057% near-duplicate,
 
 Enrichment against each of these signals is highest at 1% and drops
 as contamination increases. These signals are also model inputs, and
-the flagged sets are nested (1% inside 3% inside 5%), so enrichment is
-highest at the smallest level by construction. It is a sanity check,
+the flagged sets are nested (1% inside 3% inside 5%), so enrichment tends
+to be highest at the smallest level. It is a sanity check,
 not a selection criterion and not independent validation. See
 `docs/results/step3_thresholds.md` for the rule and its limits. **Contamination = 0.01
 is used** — flags 2,041 of 204,013 reviews (1.00%).
@@ -77,8 +77,8 @@ is used** — flags 2,041 of 204,013 reviews (1.00%).
 A first pass through this analysis initially used contamination=0.03
 as a working default before the sensitivity table existed. That value
 was replaced with 0.01 once the enrichment table existed. The table
-favours the smallest level by construction, so 1% is better described
-as a pre-specified review budget than as an optimum — recorded here so
+tends to favour the smallest level, so 1% is better described
+as a chosen review budget than as an optimum — recorded here so
 the reasoning trail is honest about how the decision was reached.
 
 ## KPI Impact (all reviews vs. excluding the 2,041 flagged reviews)
