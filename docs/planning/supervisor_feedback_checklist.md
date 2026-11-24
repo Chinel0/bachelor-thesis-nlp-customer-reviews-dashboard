@@ -24,4 +24,4 @@ Source: supervisor e-mail on RQ4 and the evaluation of RQ1 to RQ3. This file tra
 - [x] 8. Dashboard scenarios -> `docs/results/dashboard_scenarios.md`
 - [x] 9. Dashboard plan update, threshold selector, star schema re-export
 - [x] 10. Model configuration sheet and evaluation procedures -> `docs/results/model_configurations.md`
-- [ ] 11. Full notebook verification run (NOT DONE: drive C: had about 50 MB free and about 1.4 GB virtual memory; a 30-minute run risks truncated result files. Done instead: every cell compiles, static check finds no undefined or old names, each new cell was executed separately and reproduces the numbers in the result files). Run `jupyter nbconvert --to notebook --execute --inplace Customer_Review.ipynb` after freeing disk space.
+- [x] 11. Full notebook verification run: done 2026-11-24 after freeing disk space (138 cells, no error, 18 minutes; outputs of the new cells match the result files; rewritten result files identical to the backups)
