@@ -84,9 +84,9 @@ Mean rating 2.1, median 2.
 
 ### 6.2 Topic by topic
 
-The column "Same theme as the current name" is **my proposed reading** from the two names and the author's comment. It is not the author's judgment; the author confirms or changes it.
+The column "Same theme as the current name" was proposed by me from the two names and the author's comment. The author confirmed this reading on 2026-11-24.
 
-| Topic | Reviews (share) | Rating | Author's new name | Current name | Same theme as the current name (proposed) | Author's comment |
+| Topic | Reviews (share) | Rating | Author's new name | Current name | Same theme as the current name (confirmed) | Author's comment |
 |---|---|---|---|---|---|---|
 | 0 | 32,741 (16.1%) | 2 | Hair extensions / braiding hair | Hair Texture & Feel | differs | Mostly hair extensions (softness, enough hair, reorder); one long review about own dry hair. 'hair' dominates the words. |
 | 1 | 19,050 (9.4%) | 1 | Enthusiastic 'love it' praise | Gift Purchases | differs | Shared only by the word 'love' (writing style); products vary. Gift for daughter/granddaughter is a weak sub-theme. |
@@ -105,7 +105,7 @@ The column "Same theme as the current name" is **my proposed reading** from the 
 - Two topics are rated not interpretable (1 and 7). In both cases the author's comment says that the reviews are linked only by one word that expresses praise ("love", "nice"), so the topic reflects a writing style, not a product theme.
 - Topics 2 and 3 are both rated 2. The author named them "Great value for money" and "Good quality for the price" and commented that they overlap strongly. The author's comment on topic 7 also mentions some overlap with topics 2 and 8.
 - Topic 0 is named by the author "Hair extensions / braiding hair" (a product type), while the current name "Hair Texture & Feel" describes an attribute. Topic 1 is named after a writing style ("love it" praise), while the current name "Gift Purchases" follows the daughter and granddaughter words that the author sees only as a weak sub-theme.
-- My proposed reading of the names: same theme for 5 topics (3, 4, 6, 8, 9), partly the same for 2 (5, 7), different for 3 (0, 1, 2).
+- Name comparison (confirmed by the author): same theme for 5 topics (3, 4, 6, 8, 9), partly the same for 2 (5, 7), different for 3 (0, 1, 2).
 - The topics rated 3 cover 38.6% of the modeled reviews; the topics rated 1 or 2 cover 61.4%.
 
 ### 6.4 Limits
