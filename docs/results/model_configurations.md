@@ -117,7 +117,7 @@ Known property: NMF topic order is not stable across corpus sizes (topics named 
 
 - **Coherence:** c_v for k = 5 to 20, LDA against NMF, on 20,000 reviews; re-run at k = 10 with five seeds (section 4).
 - **Stability:** refits with other seeds (default and random initialization) and with 80% subsamples. Each refit is matched to the seed-42 model by the Jaccard overlap of the top 10 words (Hungarian assignment), then compared review by review (same-topic agreement and adjusted Rand index). Results: `docs/results/section_3_4_facts.md`, section 8.1.
-- **Interpretability:** the author rates each of the 10 topics from 1 to 3 from its top words and five representative reviews and gives each a name without seeing the current names (`docs/results/step2_topic_interpretability.md`). Ratings pending.
+- **Interpretability:** the author rates each of the 10 topics from 1 to 3 from its top words and five representative reviews and gives each a name without seeing the current names (`docs/results/step2_topic_interpretability.md`). Result (2026-11-24): 3 topics rated 3, 5 rated 2 and 2 rated 1, mean 2.1 (`step2_topic_interpretability.md`, section 6).
 - **Overlap:** shared top words between topics (`step2_topic_interpretability.md`, section 4).
 
 ### 6.4 Suspicious review detection (RQ4)
