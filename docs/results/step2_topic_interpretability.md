@@ -70,7 +70,7 @@ Topics 2, 3 and 7 are the ones documented as overlapping in `docs/decisions/topi
 
 ## 6. Results of the author's rating (file `topic_interpretability_to_rate_done.csv`, 2026-11-24)
 
-The author rated all 10 topics, blind to the current names. The returned file was semicolon-delimited and cp1252-encoded (Excel); the loader reads that format. All ratings are 1, 2 or 3. Numbers come from the notebook section "STEP 6, supervisor feedback", cell "topic ratings".
+The author rated all 10 topics, with the current names not shown (partial blindness, see section 1). The returned file was semicolon-delimited and cp1252-encoded (Excel); the loader reads that format. All ratings are 1, 2 or 3. Numbers come from the notebook section "STEP 6, supervisor feedback", cell "topic ratings".
 
 ### 6.1 Ratings
 
@@ -110,7 +110,7 @@ The column "Same theme as the current name" is **my proposed reading** from the 
 
 ### 6.4 Limits
 
-- One rater. The new names were written without the current names in view (see section 1 for the procedure).
+- One rater. The current names were not shown, but the author knew them earlier, so the blindness is partial.
 - Ten topics only, no second rater, so no agreement statistic.
 - The second-largest topic by reviews (topic 0, 16.1%) is rated 2; the largest (topic 4, 20.8%) is rated 3.
 - The text of the author's name for topic 7 contains a stray apostrophe ("Nice' quality praise"); it is quoted as written.
