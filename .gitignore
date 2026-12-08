@@ -64,3 +64,5 @@ data/raw/
 # Local-only Claude outputs and Windows folder files
 Claude outputs/
 desktop.ini
+*.db
+!dashboard/thesis_theme.json
