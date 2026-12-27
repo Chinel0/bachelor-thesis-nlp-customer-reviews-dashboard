@@ -76,3 +76,6 @@ Claude outputs/
 FINAL_upload/
 docs/expose.md
 docs/planning/word_claude_prompt_*.md
+
+# Final dashboard file (the other .pbix files stay ignored)
+!dashboard/customer_review_dashboard_postgres.pbix
