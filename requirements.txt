@@ -1,11 +1,14 @@
-pandas
-numpy
-nltk
-spacy==3.8.16
+# Python packages for Customer_Review.ipynb. After installing, run: python -m spacy download en_core_web_sm
 gensim
-scikit-learn
 jupyter
-matplotlib
-transformers==5.19.0
-torch==2.14.1
 langdetect
+matplotlib
+numpy
+pandas
+psycopg2-binary==2.9.10
+scikit-learn
+scipy==1.16.3
+seaborn==0.13.2
+spacy==3.8.16
+torch==2.14.1
+transformers==5.19.0
