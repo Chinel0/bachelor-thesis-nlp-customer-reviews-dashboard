@@ -74,3 +74,5 @@ desktop.ini
 docs/thesis/
 Claude outputs/
 FINAL_upload/
+docs/expose.md
+docs/planning/word_claude_prompt_*.md
