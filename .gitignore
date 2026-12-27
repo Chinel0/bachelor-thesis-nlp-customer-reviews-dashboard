@@ -79,3 +79,7 @@ docs/planning/word_claude_prompt_*.md
 
 # Final dashboard file (the other .pbix files stay ignored)
 !dashboard/customer_review_dashboard_postgres.pbix
+
+# Local backup copies
+Customer_Review_backup_before_docs.ipynb
+requirements_backup.txt
